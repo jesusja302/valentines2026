@@ -1,0 +1,143 @@
+body {
+    font-family: "Momo Signature", cursive;
+    font-weight: 400;
+    font-style: normal;
+
+     /* Moving pink gradient background */
+  background: linear-gradient(270deg, #ff9ec3, #ff6b9a, #ffb3c6, #f77990);
+  background-size: 800% 800%;
+  animation: gradientMove 15s ease infinite;
+}
+
+.chewy-regular {
+  font-family: "Chewy", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.google-sans-flex-bold {
+  font-family: "Google Sans Flex", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: bold;
+  font-variation-settings:
+    "slnt" 0,
+    "wdth" 100,
+    "GRAD" 0,
+    "ROND" 0;
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+.center h2 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.buttons {
+  display: flex;
+  gap: 40px;
+}
+
+/* ----------------- Hearts -------------------- */
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 24px;
+  color: pink;
+  animation: floatUp 6s linear forwards;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* ---------------- Muehehehe video ------------------ */
+#valentineVideo {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* center the video */
+  width: 90vw;   /* max width relative to viewport */
+  max-width: 600px; /* prevents it from being huge on desktop */
+  height: auto;
+  max-height: 80vh; /* prevents vertical overflow on mobile */
+  object-fit: contain; /* maintain aspect ratio */
+  z-index: 9999;
+  display: none; /* hidden until Yes is clicked */
+  border-radius: 12px; /* optional: looks nicer on mobile */
+  box-shadow: 0 0 20px rgba(0,0,0,0.5); /* optional shadow */
+}
+
+@media (min-width: 768px) {
+  #valentineVideo {
+    width: 80vw;
+    max-width: 1000px;
+    max-height: 90vh;
+  }
+}
+
+
+
+/* ---------------- Video confetti ------------------ */
+#celebration {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none; /* so clicks go through */
+  overflow: hidden;
+  z-index: 10000; /* on top of video */
+}
+
+.celebration-item {
+  position: absolute;
+  font-size: 24px;
+  opacity: 0.9;
+  animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Animation for the gradient */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
